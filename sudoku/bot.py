@@ -79,9 +79,10 @@ def solve(board):
                 return True 
             my_board[r][c] = 0
 
-        return False       
-    if absoulte_solver():
-        print("Solved!")
+        return False
+
+    absolute_solver()
+  
     # implement your Sudoku solving algorithm here
     
     return my_board
