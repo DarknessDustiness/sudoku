@@ -17,8 +17,8 @@ def solve(board):
 
 
     def insquare(r, c, num):
-        boxr=(r//3)
-        boxc=(c//3)
+        boxr=(r//3)*3
+        boxc=(c//3)*3
         for i in range(3):
             for j in range(3):
                 if my_board[boxr+i][boxc+j] == num:
@@ -54,7 +54,7 @@ def solve(board):
         my_board[next_upd[0]][next_upd[1]]=next_upd[2]
         cand_list.remove(next_upd[2])'''
 
-    def absoulte_solver():
+    def absolute_solver():  #for the OGs who get the reference, 3 cheers!! long live glich studios. i wanna write code for uzi someday <3
         cand_list=[]
         for i in range(9):
             for j in range(9):
@@ -63,6 +63,7 @@ def solve(board):
                     cand_list.append([i,j]+ val)
                 else:
                     continue
+
         if cand_list == []:
             return True #wait what?       
       
@@ -75,7 +76,7 @@ def solve(board):
         
         for upd_val in checker:
             my_board[r][c] = upd_val
-            if absoulte_solver():
+            if absolute_solver():
                 return True 
             my_board[r][c] = 0
 
