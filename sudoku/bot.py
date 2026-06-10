@@ -13,7 +13,9 @@ def solve(board):
     # you might want to copy the board to avoid modifying the input directly if you do trial and error
     import copy
     my_board = copy.deepcopy(board)
-    
+    print("solving started")
+
+
     def insquare(r, c, num):
         boxr=(r//3)
         boxc=(c//3)
@@ -22,6 +24,7 @@ def solve(board):
                 if my_board[boxr+i][boxc+j] == num:
                     return True
         return False
+
 
     def value_valid(r, c, num):
 
@@ -46,7 +49,6 @@ def solve(board):
         return val
 
 
-
     ''' def update_board():
         
         my_board[next_upd[0]][next_upd[1]]=next_upd[2]
@@ -61,7 +63,7 @@ def solve(board):
                     cand_list.append([i,j]+ val)
                 else:
                     continue
-        if candlist == []:
+        if cand_list == []:
             return True #wait what?       
       
         next_upd = min(cand_list, key=lambda x: len(x))
@@ -76,9 +78,10 @@ def solve(board):
             if absoulte_solver():
                 return True 
             my_board[r][c] = 0
+
         return False       
-    print("solved!")
-    print(my_board)         
+    if absoulte_solver():
+        print("Solved!")
     # implement your Sudoku solving algorithm here
     
     return my_board
